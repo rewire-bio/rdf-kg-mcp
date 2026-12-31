@@ -218,6 +218,19 @@ Why inference happens at build time, not in the server: every consumer of the bu
 - Archives with links, absolute paths or `..` entries are refused.
 - Over `streamable-http` the server has no authentication of its own. Bind it to localhost (the default) or put it behind a proxy that authenticates.
 
+## Rewire benchmark graph
+
+To serve the published Rewire biological AI benchmark knowledge graph locally (read-only Oxigraph store, pinned to `@v0.4.0`):
+
+```sh
+claude mcp add rewire-benchmark-graph -- uvx --from git+https://github.com/rewire-bio/rdf-kg-mcp@v0.4.0 \
+  rdf-kg-mcp serve https://benchmarks.rewirebio.io/agents/kg.tar.gz
+```
+
+If you prefer a zero-install hosted companion, connect directly to the Streamable HTTP endpoint at `https://benchmarks.rewirebio.io/mcp/` (part of [rewire-database](https://github.com/rewire-bio/rewire-database), serving the curated release and extracted corpus built in [rewire-benchmark-data](https://github.com/rewire-bio/rewire-benchmark-data)).
+
+Active Rewire repositories: [rewirebio-site](https://github.com/rewire-bio/rewirebio-site) ([rewirebio.io](https://rewirebio.io/)), [rewire-benchmark-data](https://github.com/rewire-bio/rewire-benchmark-data), [rewire-database](https://github.com/rewire-bio/rewire-database), [rewire-benchmarks](https://github.com/rewire-bio/rewire-benchmarks), [rewire.it](https://github.com/rewire-bio/rewire.it) ([rewirebio.io/blog/](https://rewirebio.io/blog/)), [rdf-kg-mcp](https://github.com/rewire-bio/rdf-kg-mcp), and [genomics-mcp](https://github.com/rewire-bio/genomics-mcp).
+
 ## Development
 
 ```sh
